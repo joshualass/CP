@@ -19,14 +19,6 @@ signed main() {
     cout << "n : " << n << " m : " << m << endl;
 
     for(int len = 1; len <= min(n, m); len++) {
-
-    for(int i = 0; i < n; i++) {
-        for(int j = 0; j < n; j++) {
-            for(int dx = -n; dx <= n; dx++) {
-                for(int dy = -1; )
-            }
-        }
-    }
         for(int i = 0; i + len < n; i++) {
             for(int j = 0; j + len < m; j++) {
                 int ok = 1;

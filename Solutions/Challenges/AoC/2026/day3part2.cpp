@@ -8,6 +8,8 @@ signed main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
 
+    clock_t tStart = clock();
+
     int n = 141;
 
     vector<string> a(n);
@@ -20,8 +22,8 @@ signed main() {
 
     for(int i = 0; i < n; i++) {
         for(int j = 0; j < n; j++) {
-            for(int dx = -n; dx <= n; dx++) {
-                for(int dy = -n; dy <= n; dy++) {
+            for(int dx = 1; i + dx < n ; dx++) {
+                for(int dy = 0; j + dy < n; dy++) {
                     if(dx == 0 && dy == 0) continue;
                     int ok = 1;
                     int x = dx, y = dy, ci = i, cj = j;
@@ -30,6 +32,7 @@ signed main() {
 
                         } else {
                             ok = 0;
+                            break;
                         }
                         ci += x;
                         cj += y;
@@ -47,7 +50,9 @@ signed main() {
         }
     }
 
-    cout << res / 4 << '\n';
+    cout << res << '\n';
+
+    printf("Time taken: %.2fs\n", (double)(clock() - tStart)/CLOCKS_PER_SEC);
 
     return 0;
 }
